@@ -42,11 +42,15 @@ step size 0.5, weight range 0.01 to 0.99, Q = 10^5, 256-bit keys.
 | Value | Paper | Default |
 | --- | --- | --- |
 | Weight distribution after step 0 | Any distribution in the range is allowed. The one used is MISSING | Uniform |
-| Weights at step 0 | "Randomly chosen from R". How they were drawn is MISSING | Uniform on 0.01 to 0.99 |
+| Secret factors at step 0 | "Randomly chosen from R". How they were drawn is MISSING | Uniform on -0.99 to 0.99 |
 | Random seed | MISSING | 0 |
+| Ring order | Not in the text. The legend of Figure 5 implies 1-2-3-4-1 | 1-2-3-4-1 |
+| When rounding happens | States are rounded at each step and turned back into real numbers for the update | Same. Factors are rounded to the same scale |
 
-The step 0 default is weaker than the paper's privacy proof, which needs weights
-that can be any real number. It is enough to check convergence, not privacy.
+The step 0 default allows negative values because Figure 4 needs one (see
+[ruan2019.md](ruan2019.md)). It is still weaker than the paper's privacy proof,
+which needs factors that can be any real number. It is enough to check
+convergence, not privacy.
 
 ## Ruan 2019, six Raspberry Pi boards
 
