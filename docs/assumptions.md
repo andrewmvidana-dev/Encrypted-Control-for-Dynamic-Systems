@@ -76,8 +76,12 @@ fixed scale.
 
 | Value | Paper | Default |
 | --- | --- | --- |
-| Motion matrix F | MISSING | Decide in Milestone 3 |
-| Process noise bound | MISSING | Decide in Milestone 3 |
-| Measurement noise bounds | MISSING | Decide in Milestone 3 |
-| Precision of the integer encoding | MISSING | Decide in Milestone 3 |
-| Zonotope order kept after reduction | MISSING | Decide in Milestone 3 |
+| Motion matrix F | MISSING | Identity, as in the authors' code |
+| Process noise bound | MISSING | 0.1 m per axis per step, as in the authors' code |
+| Measurement noise bounds | MISSING | 0.1 m on x and z, 0.4 m on y, as in the authors' C++ code for Protocol 1 with zonotopes |
+| Starting region | 8 x 8 m^2, height not stated | +/-7.5 m on every axis, as in the authors' code |
+| Precision of the integer encoding | MISSING | Decide when encryption is added |
+| Zonotope order kept after reduction | MISSING | At most 300 generators |
+
+These noise bounds do not hold on the authors' flight data. See
+[alanwar-noise-bounds.md](alanwar-noise-bounds.md).
