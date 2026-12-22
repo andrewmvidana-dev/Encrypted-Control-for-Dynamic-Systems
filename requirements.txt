@@ -1,0 +1,12 @@
+# Tested on Python 3.13 with phe 1.5.0, gmpy2 2.3.2 and pytest 9.2.0.
+
+# Paillier encryption. Pinned, because src/paillier_utils.py was checked
+# against this version's overflow behavior.
+phe==1.5.0
+gmpy2          # makes phe faster
+pytest
+
+# Used from Milestone 2 onward
+numpy
+scipy
+matplotlib
