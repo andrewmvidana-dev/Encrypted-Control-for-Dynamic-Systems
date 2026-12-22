@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Private planning notes: this repository is public
+*handoff*
+private/
+
+# Papers: link to them, do not upload them
+*.pdf
+
+# Key material
+*.key
+*.pem
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/

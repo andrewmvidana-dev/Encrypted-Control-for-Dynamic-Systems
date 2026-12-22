@@ -1,0 +1,79 @@
+# Assumptions
+
+When a paper does not state a value, it is marked MISSING here, with the default
+we chose. "MISSING" means it was not found in the text of the arXiv version
+(1707.04491v4 or 2010.11097v2). The authors' code may contain it.
+
+Change a default here first, then in the code.
+
+## Our own choices
+
+| Item | Choice | Reason |
+| --- | --- | --- |
+| Library | `phe` 1.5.0 | Established library, so no hand-written cryptography |
+| Default key length | 2048 bits | Shorter keys work but give an `InsecureKeyWarning` |
+| Key length in most tests | 256 bits, insecure | Speed. One test uses 2048 bits |
+| Rounding | Nearest integer, ties to even | Error is at most 1 / (2Q). Ruan's stated bound is the looser 1 / Q |
+| Safe limit | `n // 3 - 1` | The largest integer `phe` accepts |
+| Size bounds | Public, worst case, given by the caller | A bound computed from the secret value would reveal its size |
+
+### Overflow in phe
+
+Checked with `phe` 1.5.0 at 256 and 2048 bits. M is the largest integer that
+`phe` accepts.
+
+| Calculation on locked M | What `phe` returns |
+| --- | --- |
+| M * 2 | Raises `OverflowError` |
+| M * 3 | A wrong, negative number, with no error |
+| M * 4 | A wrong number, with no error |
+| M * -3, M * -4 | Wrong numbers, with no error |
+| M + M + M | A wrong number, with no error |
+
+`phe` leaves the middle third of the key's range empty and raises an error only
+if a result lands there. A larger overflow can pass over that gap. This is why
+`src/paillier_utils.py` tracks the largest possible value.
+
+## Ruan 2019, simulation
+
+The paper states: 4 agents in an undirected ring, starting values 1, 2, 4, 8,
+step size 0.5, weight range 0.01 to 0.99, Q = 10^5, 256-bit keys.
+
+| Value | Paper | Default |
+| --- | --- | --- |
+| Weight distribution after step 0 | Any distribution in the range is allowed. The one used is MISSING | Uniform |
+| Weights at step 0 | "Randomly chosen from R". How they were drawn is MISSING | Uniform on 0.01 to 0.99 |
+| Random seed | MISSING | 0 |
+
+The step 0 default is weaker than the paper's privacy proof, which needs weights
+that can be any real number. It is enough to check convergence, not privacy.
+
+## Ruan 2019, six Raspberry Pi boards
+
+The paper states: starting values 777, 168, 788, 242, 610, 899, average 580.67,
+64-byte key.
+
+| Value | Paper | Default |
+| --- | --- | --- |
+| Which boards are neighbors | MISSING from the text | Undirected ring |
+| Step size | MISSING | 0.5, as in the simulation |
+| Weight range | MISSING | 0.01 to 0.99, as in the simulation |
+| Scale Q | MISSING | 10^5, as in the simulation |
+
+With a ring, each board has 2 neighbors, so the paper's rule (upper weight below
+1 / sqrt(step size * most neighbors)) gives a limit of 1. A different graph
+needs a new weight range or step size.
+
+## Alanwar 2023
+
+The paper states: 1024-bit key, starting region of 8 x 8 m^2, real quadcopter
+data. It stores each number as an integer and an exponent, where we use one
+fixed scale.
+
+| Value | Paper | Default |
+| --- | --- | --- |
+| Motion matrix F | MISSING | Decide in Milestone 3 |
+| Process noise bound | MISSING | Decide in Milestone 3 |
+| Measurement noise bounds | MISSING | Decide in Milestone 3 |
+| Precision of the integer encoding | MISSING | Decide in Milestone 3 |
+| Zonotope order kept after reduction | MISSING | Decide in Milestone 3 |
