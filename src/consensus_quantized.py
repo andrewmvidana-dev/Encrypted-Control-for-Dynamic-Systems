@@ -44,8 +44,12 @@ def quantized_step(x, edges, factors, scale, eps=EPS):
         totals[i] += A_i * to_i
         totals[j] += A_j * to_j
         replies.append((to_i, to_j))
-    new = np.array([value + eps * (total / scale**3) for value, total in zip(x, totals)])
-    return new, replies
+    return apply_totals(x, totals, scale, eps), replies
+
+
+def apply_totals(x, totals, scale, eps):
+    """Turn each agent's whole-number total (scale Q^3) into its next real state."""
+    return np.array([value + eps * (total / scale**3) for value, total in zip(x, totals)])
 
 
 def simulate_quantized(x0=X0, edges=RING, steps=30, eps=EPS, seed=0, step0="signed",

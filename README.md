@@ -17,9 +17,7 @@ This is an independent replication for study. It is not the authors' code.
 | --- | --- |
 | 0. Project setup | Done |
 | 1. Paillier tools | Done |
-| 2. Ruan 2019 | Not started |
-| 3. Alanwar 2023, simplified version first | Plain estimator done, encryption not started |
-| 2. Ruan 2019 | Plain and whole-number versions done, encrypted version next. See [results](docs/ruan2019.md) |
+| 2. Ruan 2019 | Plain, whole-number and encrypted versions done. Attack tests and the six-board run are next. See [results](docs/ruan2019.md) |
 | 3. Alanwar 2023, simplified version first | Not started |
 
 ## Setup
@@ -86,6 +84,7 @@ Two things to know:
 | `tests/` | Tests for the files in `src/` |
 | `src/consensus.py` | Ruan 2019, plain version |
 | `src/consensus_quantized.py` | Ruan 2019 with whole-number messages, and its error limit |
+| `src/consensus_encrypted.py` | Ruan 2019 with encrypted messages |
 | `src/weight_check.py` | Which weights could explain a step in the paper's Figure 4 |
 | `experiments/` | Scripts that make the figures and tables in `results/` |
 | `tests/` | Tests for all of the above |

@@ -1,0 +1,5 @@
+key_bits,key_strength,messages_compared,exact_match,mean_ms,max_ms
+256,INSECURE,240,True,0.35,0.46
+512,INSECURE,240,True,1.62,1.91
+1024,INSECURE,240,True,13.70,19.77
+2048,ok,240,True,111.38,130.57
