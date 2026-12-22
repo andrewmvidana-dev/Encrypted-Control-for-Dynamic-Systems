@@ -17,7 +17,7 @@ This is an independent replication for study. It is not the authors' code.
 | --- | --- |
 | 0. Project setup | Done |
 | 1. Paillier tools | Done |
-| 2. Ruan 2019 | Plain, whole-number and encrypted versions done, and the Theorem 4 attack. The six-board run is next. See [results](docs/ruan2019.md) |
+| 2. Ruan 2019 | Plain, whole-number and encrypted versions done, with the Theorem 4 attack, the six-board run and a differential privacy comparison. See [results](docs/ruan2019.md) |
 | 3. Alanwar 2023, simplified version first | Not started |
 
 ## Setup
@@ -86,6 +86,7 @@ Two things to know:
 | `src/consensus_quantized.py` | Ruan 2019 with whole-number messages, and its error limit |
 | `src/consensus_encrypted.py` | Ruan 2019 with encrypted messages |
 | `src/attacks.py` | The spy from Theorem 4 of Ruan 2019 |
+| `src/noise_consensus.py` | Consensus with differential privacy noise, for comparison |
 | `src/weight_check.py` | Which weights could explain a step in the paper's Figure 4 |
 | `experiments/` | Scripts that make the figures and tables in `results/` |
 | `tests/` | Tests for all of the above |

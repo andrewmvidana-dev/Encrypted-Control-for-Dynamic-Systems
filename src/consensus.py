@@ -17,6 +17,13 @@ import numpy as np
 RING = [(0, 1), (1, 2), (2, 3), (3, 0)]
 X0 = np.array([1.0, 2.0, 4.0, 8.0])
 EPS = 0.5
+
+# Section VIII-C: the six Raspberry Pi boards. The paper does not say which boards are
+# neighbours. ASSUMED: a ring in the order 1-3-2-4-5-6, the only one of the 60 possible
+# rings that fits Figure 12 (see experiments/six_agents.py).
+BOARD_X0 = np.array([777.0, 168.0, 788.0, 242.0, 610.0, 899.0])
+BOARD_RING = [(0, 2), (2, 1), (1, 3), (3, 4), (4, 5), (5, 0)]
+
 A_LOW, A_HIGH = 0.01, 0.99  # range of each secret factor for steps k >= 1
 
 
@@ -56,7 +63,8 @@ def draw_run(seed, steps, n_edges, step0="signed"):
     second. The plain and quantized versions use the same draw, so they can be compared.
     """
     rng = np.random.default_rng(seed)
-    return np.array([draw_factors(rng, k, n_edges, step0) for k in range(steps)])
+    draws = [draw_factors(rng, k, n_edges, step0) for k in range(steps)]
+    return np.array(draws).reshape(steps, n_edges, 2)  # also right for 0 steps
 
 
 def simulate(x0=X0, edges=RING, steps=30, eps=EPS, seed=0, step0="signed"):

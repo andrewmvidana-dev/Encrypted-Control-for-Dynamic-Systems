@@ -61,7 +61,7 @@ The paper states: starting values 777, 168, 788, 242, 610, 899, average 580.67,
 
 | Value | Paper | Default |
 | --- | --- | --- |
-| Which boards are neighbors | MISSING from the text | Undirected ring |
+| Which boards are neighbors | MISSING from the text | Undirected ring 1-3-2-4-5-6, the only ring that fits Figure 12 |
 | Step size | MISSING | 0.5, as in the simulation |
 | Weight range | MISSING | 0.01 to 0.99, as in the simulation |
 | Scale Q | MISSING | 10^5, as in the simulation |
@@ -69,6 +69,16 @@ The paper states: starting values 777, 168, 788, 242, 610, 899, average 580.67,
 With a ring, each board has 2 neighbors, so the paper's rule (upper weight below
 1 / sqrt(step size * most neighbors)) gives a limit of 1. A different graph
 needs a new weight range or step size.
+
+Public limit on the size of a state: 2,000 (our choice, for the overflow check).
+
+## Differential privacy comparison
+
+| Value | Default | Reason |
+| --- | --- | --- |
+| Algorithm | Laplace noise once, on the starting state | Smallest error of the algorithms in arXiv 1512.09039 |
+| Change that must stay hidden (delta) | 1 | Our choice. The error scales with it |
+| Epsilon values | 0.1 to 10 | Our choice |
 
 ## Alanwar 2023
 
