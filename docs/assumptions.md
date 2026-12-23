@@ -44,6 +44,7 @@ step size 0.5, weight range 0.01 to 0.99, Q = 10^5, 256-bit keys.
 | Weight distribution after step 0 | Any distribution in the range is allowed. The one used is MISSING | Uniform |
 | Secret factors at step 0 | "Randomly chosen from R". How they were drawn is MISSING | Uniform on -0.99 to 0.99 |
 | Random seed | MISSING | 0 |
+| Network for the Theorem 4 spy | One link from Alice to Eve, the rest not specified | Chain: Alice, Eve, agent 3, agent 4, with the starting values above |
 | Ring order | Not in the text. The legend of Figure 5 implies 1-2-3-4-1 | 1-2-3-4-1 |
 | Public limit on the size of a state | Not discussed | 100. Needed for the overflow check, and never computed from the states |
 | When rounding happens | States are rounded at each step and turned back into real numbers for the update | Same. Factors are rounded to the same scale |
